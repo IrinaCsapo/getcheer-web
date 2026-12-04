@@ -253,6 +253,7 @@ button:focus-visible {
 
 .hero-copy {
   position: relative;
+  z-index: 1;
   max-width: 760px;
   padding: 0 24px;
   text-align: center;

@@ -18,7 +18,7 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F9F7FD" />
-    <link rel="stylesheet" href="/landing.css?v=10" />
+    <link rel="stylesheet" href="/landing.css?v=11" />
     <!-- Anonymous visit counting (Umami): no cookies, respects Do Not Track. Never on invite pages. -->
     <script
       defer
@@ -298,27 +298,47 @@
       // turns gently as you scroll. Still with Reduce Motion.
       const ring = document.getElementById("ring");
       const faces = [...ring.querySelectorAll("img")];
+      const copy = document.querySelector(".hero-copy");
       const still = window.matchMedia("(prefers-reduced-motion: reduce)");
       let queued = false;
       const place = () => {
         queued = false;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
+        // Measure the hero itself, not the window: on a phone the window
+        // grows when the address bar tucks away, but the hero doesn't.
+        const w = ring.clientWidth;
+        const h = ring.clientHeight;
         const size = faces[0].offsetWidth;
-        // Wide on a computer, taller and narrower on a phone.
-        // On a phone they peek in from the edges, clear of the words.
-        const rx = w > 600 ? Math.min(w / 2 - size * 0.8, 600) : w / 2 - size * 0.1;
-        // Room at the top for the menu bar, so the oval sits a little low.
-        const drop = 36;
-        const ry = h / 2 - size * 0.55 - drop - 20;
+        const phone = w <= 600;
+        let rx, ry, drop;
+        if (phone) {
+          // Whole characters, inside the screen and below the menu bar.
+          const top = -h / 2 + 88 + size / 2;
+          const bottom = h / 2 - size / 2 - 8;
+          rx = w / 2 - size / 2 - 4;
+          ry = (bottom - top) / 2;
+          drop = (bottom + top) / 2;
+        } else {
+          // Wide on a computer, with room at the top for the menu bar.
+          rx = Math.min(w / 2 - size * 0.8, 600);
+          drop = 36;
+          ry = h / 2 - size * 0.55 - drop - 20;
+        }
         const turn = still.matches ? 0 : window.scrollY * 0.0022;
         faces.forEach((face, i) => {
           const a = (i / faces.length) * Math.PI * 2 - Math.PI / 2 + turn;
           // On a phone, a squarer oval sends the diagonal ones to the corners.
-          const k = w > 600 ? 1 : 0.5;
+          const k = phone ? 0.5 : 1;
           const x = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** k;
           const y = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** k;
           face.style.transform = `translate(${x * rx}px, ${y * ry + drop}px)`;
+          // On a phone, they fade softly as they pass behind the words.
+          let fade = 1;
+          if (phone) {
+            const cy = h / 2 + y * ry + drop;
+            const gap = Math.max(copy.offsetTop - cy, cy - (copy.offsetTop + copy.offsetHeight), 0);
+            fade = Math.min(1, 0.2 + gap / (size * 0.6));
+          }
+          face.style.opacity = phone ? fade.toFixed(2) : "";
         });
       };
       const queue = () => {
