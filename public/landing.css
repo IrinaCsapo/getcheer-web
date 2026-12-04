@@ -321,8 +321,6 @@ button:focus-visible {
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .section h2 {
