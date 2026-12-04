@@ -1170,3 +1170,53 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+
+/* ---------- Hero sparkles ---------- */
+
+.hero-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hs {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  animation: drift 5s ease-in-out infinite;
+}
+
+/* Between the characters and the words, in character colours. */
+.hs.h1 { top: 24%; left: 30%; color: var(--character-pink); }
+.hs.h2 { top: 20%; left: 66%; width: 32px; height: 32px; color: #f9d36e; animation-delay: -1.2s; }
+.hs.h3 { top: 47%; left: 19%; color: #f5b489; animation-delay: -2.4s; }
+.hs.h4 { top: 52%; left: 79%; color: var(--character-orange); animation-delay: -3.1s; }
+.hs.h5 { top: 76%; left: 26%; width: 30px; height: 30px; color: var(--cheer); animation-delay: -0.8s; }
+.hs.h6 { top: 80%; left: 71%; color: #7ad3ca; animation-delay: -1.8s; }
+.hs.h7 { top: 33%; left: 84%; width: 22px; height: 22px; color: var(--sky-lilac); animation-delay: -2.9s; }
+.hs.h8 { top: 66%; left: 12%; width: 22px; height: 22px; color: #a7d4a1; animation-delay: -0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs {
+    animation: none;
+  }
+}
+
+/* On a phone the middle is all words, so only the corners keep sparkles. */
+@media (max-width: 600px) {
+  .hs {
+    width: 20px;
+    height: 20px;
+  }
+  .hs.h1 { top: 27%; left: 24%; }
+  .hs.h2 { top: 17%; left: 84%; width: 22px; height: 22px; }
+  .hs.h5 { top: 84%; left: 30%; width: 22px; height: 22px; }
+  .hs.h6 { top: 86%; left: 66%; }
+  .hs.h3,
+  .hs.h4,
+  .hs.h7,
+  .hs.h8 {
+    display: none;
+  }
+}
