@@ -14,7 +14,20 @@
       content="A support network, not a social network. No likes, no streaks, no followers."
     />
     <meta property="og:image" content="https://getcheer.app/img/bambi-hooray.webp" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F9F7FD" />
     <link rel="stylesheet" href="/landing.css?v=8" />
+    <!-- Anonymous visit counting (Umami): no cookies, respects Do Not Track. Never on invite pages. -->
+    <script
+      defer
+      src="/stats/script.js"
+      data-website-id="5ae5de73-bdf8-4300-b792-3aa036c681b2"
+      data-host-url="/stats"
+      data-domains="getcheer.app,www.getcheer.app"
+      data-do-not-track="true"
+    ></script>
   </head>
   <body>
     <nav class="nav" aria-label="Main">
@@ -203,19 +216,19 @@
               <div class="screen-sub" aria-hidden="true">What your squad has sent you.</div>
               <div class="arrival" aria-hidden="true">
                 <img src="/img/bambi-hooray.webp" alt="" />
-                <b>Mum cheered you on</b>
+                <b>May cheered you on</b>
                 <span>Something new since you last looked.<br />No need to reply.</span>
               </div>
 
               <!-- Sealed, like in the app: the iridescent ticket, tap to open. -->
-              <button class="sealed" id="sealed" type="button" aria-label="A card from Mum, for Updated my CV. Tap to open.">
+              <button class="sealed" id="sealed" type="button" aria-label="A card from May, for Updated my CV. Tap to open.">
                 <span class="ticket calm-drift">
                   <span class="ticket-colours"></span>
                   <span class="ticket-pattern"></span>
                   <span class="ticket-glint"></span>
                   <span class="ticket-face">
                     <img src="/img/archie-proud.webp" alt="" />
-                    <span class="ticket-label">From Mum</span>
+                    <span class="ticket-label">From May</span>
                     <span class="ticket-hint">Tap to open</span>
                   </span>
                 </span>
@@ -224,8 +237,8 @@
               <!-- Once opened, it waits in the list to be read again. -->
               <div class="note-row opened-row" id="opened-row" hidden>
                 <span class="pill-icon cards"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-cardholder" /></svg></span>
-                <p><span class="nowrap"><b>Mum</b> sent a card</span><br /><span class="nowrap">on Updated my CV</span></p>
-                <button class="again" id="open-again" type="button" aria-label="Open the card from Mum again">Open</button>
+                <p><span class="nowrap"><b>May</b> sent a card</span><br /><span class="nowrap">on Updated my CV</span></p>
+                <button class="again" id="open-again" type="button" aria-label="Open the card from May again">Open</button>
               </div>
 
               <div class="note-row" aria-hidden="true">
@@ -238,16 +251,16 @@
               <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
                 <span class="grabber" aria-hidden="true"></span>
                 <div class="sheet-title" id="sheet-title">A card for you</div>
-                <div class="sheet-sub">From Mum, for "Updated my CV".</div>
+                <div class="sheet-sub">From May, for "Updated my CV".</div>
                 <div class="stage">
-                  <div class="ticket card-face calm-drift" aria-label="Card: Proud. Proud of you. From Mum, on Updated my CV.">
+                  <div class="ticket card-face calm-drift" aria-label="Card: Proud. Proud of you. From May, on Updated my CV.">
                     <span class="ticket-colours"></span>
                     <span class="ticket-pattern"></span>
                     <span class="ticket-glint"></span>
                     <span class="ticket-face">
                       <img src="/img/archie-proud.webp" alt="" />
                       <span class="card-line">Proud of you</span>
-                      <span class="card-from">from <b>Mum</b> · on <b>Updated my CV</b></span>
+                      <span class="card-from">from <b>May</b> · on <b>Updated my CV</b></span>
                       <span class="card-day" id="card-day"></span>
                     </span>
                   </div>

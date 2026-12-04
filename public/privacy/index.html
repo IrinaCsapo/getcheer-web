@@ -5,7 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Privacy at Cheer</title>
     <meta name="description" content="What Cheer keeps, who sees it, and what we never do. In plain words." />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F9F7FD" />
     <link rel="stylesheet" href="/landing.css?v=8" />
+    <!-- Anonymous visit counting (Umami): no cookies, respects Do Not Track. Never on invite pages. -->
+    <script
+      defer
+      src="/stats/script.js"
+      data-website-id="5ae5de73-bdf8-4300-b792-3aa036c681b2"
+      data-host-url="/stats"
+      data-domains="getcheer.app,www.getcheer.app"
+      data-do-not-track="true"
+    ></script>
   </head>
   <body>
     <nav class="nav" aria-label="Main">
@@ -74,6 +87,7 @@
         <li><b>Supabase</b> stores your account and everything in the app, in Ireland (EU).</li>
         <li><b>Resend</b> sends your sign-in codes, from Ireland (EU). We've turned off email open and click tracking.</li>
         <li><b>Cloudflare</b> runs this website and forwards email sent to hello@getcheer.app.</li>
+        <li><b>Umami</b>, which we run ourselves, counts visits to this website, so we know which pages people read. It uses no cookies, keeps nothing that identifies you, respects "Do Not Track" and never counts invite pages. It isn't in the app.</li>
         <li><b>Apple</b> delivers the app through TestFlight and the App Store, under Apple's own privacy policy.</li>
       </ul>
 
