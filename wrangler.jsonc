@@ -1,8 +1,14 @@
-// getcheer.app on Cloudflare Workers. Not deployed until Irina says so.
+// getcheer.app on Cloudflare Workers. Publish with: npx wrangler deploy
 {
   "name": "getcheer-web",
+  // The "Cheer App" Cloudflare account, where getcheer.app lives.
+  "account_id": "a16f6b2a950f0ea23bc13736434e9e22",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "getcheer.app", "custom_domain": true },
+    { "pattern": "www.getcheer.app", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
