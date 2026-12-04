@@ -962,3 +962,206 @@ footer a {
     font-size: 15px;
   }
 }
+
+/* ---------- Around the phone: notes popping in, sparkles drifting ---------- */
+
+.toast {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.toast b {
+  display: block;
+  font-weight: 600;
+}
+
+.toast small {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.toast-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.toast-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.toast-icon.cheer {
+  background: var(--cheer-soft);
+  color: var(--cheer);
+}
+
+.toast-icon.love {
+  background: var(--love-soft);
+  color: var(--love-ink);
+}
+
+.toast-gift {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Overlapping the phone's edges, between the quote cards. */
+.toast.t1 {
+  top: -28px;
+  left: calc(50% + 90px);
+}
+
+.toast.t2 {
+  top: 300px;
+  right: calc(50% + 120px);
+}
+
+.toast.t3 {
+  top: 470px;
+  left: calc(50% + 120px);
+}
+
+.toast.reveal {
+  transform: translateY(12px) scale(0.96);
+}
+
+.toast.reveal.seen {
+  transform: none;
+}
+
+.toast.t2.reveal {
+  transition-delay: 0.25s;
+}
+
+.toast.t3.reveal {
+  transition-delay: 0.5s;
+}
+
+.spark {
+  position: absolute;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+  animation: drift 5s ease-in-out infinite;
+}
+
+/* Character colours, as round the app's characters. */
+.spark.s1 {
+  top: -24px;
+  left: calc(50% - 200px);
+  color: var(--character-pink);
+}
+
+.spark.s2 {
+  top: 140px;
+  left: calc(50% + 200px);
+  width: 30px;
+  height: 30px;
+  color: #f9d36e;
+  animation-delay: -1.2s;
+}
+
+.spark.s3 {
+  top: 250px;
+  right: calc(50% + 200px);
+  color: #f5b489;
+  animation-delay: -2.4s;
+}
+
+.spark.s4 {
+  top: 400px;
+  left: calc(50% + 190px);
+  color: var(--character-orange);
+  animation-delay: -3.1s;
+}
+
+.spark.s5 {
+  bottom: 40px;
+  right: calc(50% + 190px);
+  width: 22px;
+  height: 22px;
+  color: var(--sky-lilac);
+  animation-delay: -1.8s;
+}
+
+.spark.s6 {
+  bottom: -10px;
+  left: calc(50% + 170px);
+  color: #7ad3ca;
+  animation-delay: -0.6s;
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark {
+    animation: none;
+  }
+}
+
+/* On smaller screens the notes sit over the phone's edges, staggered. */
+@media (max-width: 960px) {
+  .familiar .toast {
+    position: absolute;
+    width: max-content;
+    max-width: 270px;
+  }
+
+  .familiar .toast.t1 {
+    top: 96px;
+    left: auto;
+    right: max(0px, calc(50% - 190px));
+  }
+
+  .familiar .toast.t2 {
+    top: 300px;
+    left: max(0px, calc(50% - 190px));
+    right: auto;
+  }
+
+  .familiar .toast.t3 {
+    top: 500px;
+    left: auto;
+    right: max(0px, calc(50% - 190px));
+  }
+
+  .spark.s1 {
+    top: -16px;
+    left: calc(50% - 170px);
+  }
+
+  .spark.s2 {
+    top: 90px;
+    left: calc(50% + 150px);
+  }
+
+  .spark.s3,
+  .spark.s4,
+  .spark.s5,
+  .spark.s6 {
+    display: none;
+  }
+}
