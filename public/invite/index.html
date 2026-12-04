@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>You're invited to a Cheer squad</title>
+    <meta name="description" content="Someone would love you to cheer them on." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <a class="wordmark" href="/">Cheer</a>
+      <img class="character" src="/img/dolly-joyful.webp" alt="" width="180" height="180" />
+      <h1>You're invited to a Cheer squad</h1>
+      <p>Someone would love you to cheer them on. Cheer is a tiny, private squad that cheers on the small stuff.</p>
+
+      <div class="actions">
+        <a class="button primary" id="open" href="cheer://">Open in Cheer</a>
+        <button class="button outline" id="copy" type="button">Copy invite link</button>
+      </div>
+
+      <div class="note small">
+        <p>
+          <strong>Don't have Cheer yet?</strong> It's in early testing on iPhone. Ask the person who invited you to
+          add you as a tester. Once it's installed, open Cheer, tap "Paste an invite link" and paste this link.
+        </p>
+      </div>
+
+      <footer>
+        <p class="small">Questions? <a href="mailto:hello@getcheer.app">hello@getcheer.app</a></p>
+      </footer>
+    </main>
+
+    <script>
+      // The invite's secret part, from /invite/<token>. Never sent anywhere
+      // from this page: it only goes into the app link and the copy button.
+      const token = location.pathname.split("/")[2] || "";
+      const valid = /^[0-9a-f]{32}$/.test(token);
+      const open = document.getElementById("open");
+      const copy = document.getElementById("copy");
+
+      if (valid) {
+        open.href = "cheer://invite/" + token;
+      } else {
+        document.querySelector("h1").textContent = "This invite link isn't complete";
+        document.querySelector("main > p").textContent =
+          "Check you've copied the whole link, or ask the person who sent it for a fresh one.";
+        open.remove();
+        copy.remove();
+      }
+
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("https://getcheer.app/invite/" + token);
+          copy.textContent = "Copied";
+        } catch {
+          copy.textContent = "Couldn't copy. Press and hold the address bar instead.";
+        }
+      });
+    </script>
+  </body>
+</html>

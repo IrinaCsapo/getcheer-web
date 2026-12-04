@@ -1,0 +1,870 @@
+/*
+ * The getcheer.app home page. Colours and type come from the app's theme
+ * file (src/theme/tokens.ts), which follows Cheer Design System v1 in Figma.
+ * Fonts are served from here, so visitors aren't sent to anyone else.
+ */
+@font-face {
+  font-family: "Young Serif";
+  src: url("/fonts/YoungSerif_400Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_600SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Base */
+  --surface: #f9f7fd;
+  --card: #ffffff;
+  --line: #e7e3ee;
+  --ink: #1d1b23;
+  --ink-muted: #494650;
+  --focus: #5b54b8;
+  /* Brand and states */
+  --cheer: #ee5f00;
+  --cheer-soft: #ffebd1;
+  --love: #c92e6f;
+  --love-soft: #ffe8f4;
+  --love-ink: #b8336a;
+  /* Type chips */
+  --win-bg: #e3f5ea;
+  --step-bg: #fdebdd;
+  --hardday-bg: #e4effb;
+  /* Pills */
+  --notes-bg: #ecebfb;
+  --notes-icon: #5a56b8;
+  /* Sky and intro mesh */
+  --sky-lilac: #c9b8f5;
+  --intro-orange: #ff9a1f;
+  --intro-pink: #ffc6f5;
+  --intro-lilac: #d9ccfa;
+  --intro-aqua: #cff3f7;
+  --intro-peach: #ffd9c2;
+  --character-orange: #f5814c;
+  --character-pink: #f4a3be;
+
+  --radius-card: 24px;
+  --shadow: 0 1px 2px rgba(29, 27, 35, 0.04), 0 12px 32px rgba(29, 27, 35, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  /* No single word left alone on the last line. */
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 10;
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 24px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wordmark .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--cheer);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.outline {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.large {
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 18px;
+}
+
+/* ---------- Hero: characters circling the headline ---------- */
+
+.hero {
+  /* Tall, so the circle turns as you scroll through it. */
+  height: 180vh;
+  position: relative;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mesh {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(45% 40% at 8% 10%, var(--intro-pink) 0%, transparent 70%),
+    radial-gradient(40% 40% at 95% 5%, var(--intro-peach) 0%, transparent 70%),
+    radial-gradient(45% 45% at 0% 95%, var(--intro-aqua) 0%, transparent 70%),
+    radial-gradient(45% 45% at 100% 90%, var(--intro-lilac) 0%, transparent 70%);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --char: clamp(72px, 11vh, 132px);
+}
+
+.ring img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--char);
+  height: var(--char);
+  margin: calc(var(--char) / -2);
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(29, 27, 35, 0.12));
+  /* Placed on an oval by the script below, and kept upright. */
+  will-change: transform;
+}
+
+.hero-copy {
+  position: relative;
+  max-width: 560px;
+  padding: 0 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 6vw, 74px);
+  line-height: 1.02;
+}
+
+.glow {
+  font-style: italic;
+  background: linear-gradient(100deg, var(--character-orange), var(--love) 55%, var(--focus));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Young Serif has no italic, so the browser leans it. Room for the lean. */
+  padding-right: 0.08em;
+}
+
+.hero p {
+  font-size: 20px;
+  color: var(--ink-muted);
+  max-width: 440px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ---------- Sound familiar: quotes around a phone ---------- */
+
+.section {
+  position: relative;
+  padding: 120px 24px;
+}
+
+.section-head {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--cheer-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.section h2 {
+  font-size: clamp(36px, 5vw, 60px);
+}
+
+.section-head p {
+  font-size: 20px;
+  color: var(--ink-muted);
+}
+
+.familiar {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.quote {
+  position: absolute;
+  z-index: 2;
+  max-width: 340px;
+  padding: 20px 24px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.quote strong {
+  display: block;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.quote span {
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.quote.one {
+  top: 60px;
+  left: 0;
+  transform: rotate(-3deg);
+}
+
+.quote.two {
+  top: 200px;
+  right: 0;
+  transform: rotate(3deg);
+}
+
+.quote.three {
+  bottom: 80px;
+  left: 6%;
+  transform: rotate(2deg);
+}
+
+/* ---------- The phone ---------- */
+
+.phone {
+  position: relative;
+  width: 320px;
+  flex-shrink: 0;
+  padding: 12px;
+  border-radius: 52px;
+  background: var(--ink);
+  box-shadow: 0 30px 60px rgba(29, 27, 35, 0.22);
+}
+
+.screen {
+  position: relative;
+  height: 640px;
+  border-radius: 42px;
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(70% 35% at 0% 0%, var(--intro-pink) 0%, transparent 70%),
+    radial-gradient(60% 30% at 100% 0%, var(--intro-peach) 0%, transparent 70%),
+    radial-gradient(70% 40% at 100% 100%, var(--intro-lilac) 0%, transparent 70%);
+  padding: 56px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.screen::before {
+  /* The island. */
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  margin-left: -48px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.screen-title {
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 26px;
+  line-height: 1.1;
+  padding: 0 4px;
+}
+
+.screen-sub {
+  color: var(--ink-muted);
+  font-size: 13px;
+  padding: 0 4px 4px;
+}
+
+.moment {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip.win {
+  background: var(--win-bg);
+}
+
+.chip.step {
+  background: var(--step-bg);
+}
+
+.chip.hard {
+  background: var(--hardday-bg);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.who b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--sky-lilac);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.moment-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.moment-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+
+.mini.cheer {
+  background: var(--cheer);
+  border-color: var(--cheer);
+  color: var(--card);
+}
+
+.mini.love {
+  background: var(--love);
+  border-color: var(--love);
+  color: var(--card);
+}
+
+.mini.cheered {
+  background: var(--cheer-soft);
+  border-color: var(--cheer-soft);
+}
+
+.arrival {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 16px;
+  border-radius: 20px;
+  text-align: center;
+  background:
+    radial-gradient(60% 70% at 0% 0%, var(--intro-pink) 0%, transparent 70%),
+    radial-gradient(60% 70% at 100% 0%, var(--intro-peach) 0%, transparent 70%),
+    radial-gradient(70% 70% at 50% 100%, var(--intro-aqua) 0%, transparent 70%), var(--card);
+}
+
+.arrival img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.arrival b {
+  display: block;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 19px;
+  margin: 4px 0 2px;
+}
+
+.arrival span {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.note-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pill-icon.notes {
+  background: var(--notes-bg);
+  color: var(--notes-icon);
+}
+
+.pill-icon.love {
+  background: var(--love-soft);
+  color: var(--love-ink);
+}
+
+.note-row p {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.note-row b {
+  color: var(--ink);
+}
+
+/* ---------- How it works ---------- */
+
+.steps {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.step-card {
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.step-card h3 {
+  font-size: 28px;
+}
+
+.step-card p {
+  color: var(--ink-muted);
+}
+
+.step-card .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---------- Two phones ---------- */
+
+.duo {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+
+.duo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.duo-copy h2 {
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.duo-copy p {
+  font-size: 20px;
+  color: var(--ink-muted);
+}
+
+.promises {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.promises li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.promises .icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  color: var(--cheer);
+}
+
+/* ---------- Closing ---------- */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  margin: 0 24px 24px;
+  padding: 120px 24px;
+  border-radius: 48px;
+  text-align: center;
+  background-color: var(--card);
+  background-image:
+    radial-gradient(50% 60% at 0% 0%, var(--intro-pink) 0%, transparent 70%),
+    radial-gradient(50% 60% at 100% 0%, var(--intro-orange) 0%, transparent 75%),
+    radial-gradient(60% 60% at 50% 100%, var(--intro-aqua) 0%, transparent 70%);
+}
+
+.closing .faces {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.closing .faces img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  margin: 0 -10px;
+}
+
+.closing h2 {
+  font-size: clamp(40px, 6vw, 72px);
+  max-width: 760px;
+  margin: 0 auto 20px;
+}
+
+.closing p {
+  font-size: 20px;
+  color: var(--ink-muted);
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+footer {
+  padding: 24px 24px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+footer a {
+  color: inherit;
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.seen {
+  opacity: 1;
+  transform: none;
+}
+
+.quote.reveal.seen.one {
+  transform: rotate(-3deg);
+}
+
+.quote.reveal.seen.two {
+  transform: rotate(3deg);
+}
+
+.quote.reveal.seen.three {
+  transform: rotate(2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.seen {
+    opacity: 1;
+    transition: none;
+  }
+  .button {
+    transition: none;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .familiar {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .quote {
+    position: static;
+    max-width: 420px;
+    width: 100%;
+  }
+
+  .familiar .phone {
+    order: -1;
+    margin-bottom: 24px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .duo {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  .hero {
+    height: 150vh;
+  }
+
+  .ring {
+    --char: 64px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .section {
+    padding: 80px 20px;
+  }
+
+  .phone {
+    width: 300px;
+  }
+
+  .screen-title {
+    font-size: 23px;
+  }
+
+  .screen {
+    height: 600px;
+  }
+
+  .closing {
+    margin: 0 12px 12px;
+    padding: 80px 20px;
+    border-radius: 36px;
+  }
+
+  .closing .faces img {
+    width: 68px;
+    height: 68px;
+  }
+}

@@ -1,0 +1,186 @@
+/*
+ * getcheer.app. Colours and type match the app's theme file
+ * (src/theme/tokens.ts), which follows Cheer Design System v1 in Figma.
+ * Fonts are served from here, so visitors aren't sent to anyone else.
+ */
+@font-face {
+  font-family: "Young Serif";
+  src: url("/fonts/YoungSerif_400Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_600SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --surface: #f9f7fd;
+  --card: #ffffff;
+  --ink: #1d1b23;
+  --ink-muted: #494650;
+  --line: #e7e3ee;
+  --intro-pink: #ffc6f5;
+  --sky-lilac: #c9b8f5;
+  --character-orange: #f5814c;
+  --wash-aqua: #c8f1f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px 48px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--surface);
+  /* A soft mesh, like the app's backgrounds. */
+  background-image:
+    radial-gradient(60% 45% at 10% 0%, var(--intro-pink) 0%, transparent 70%),
+    radial-gradient(55% 40% at 100% 10%, #ffd2a8 0%, transparent 70%),
+    radial-gradient(60% 45% at 0% 100%, var(--wash-aqua) 0%, transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, var(--sky-lilac) 0%, transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.character {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character {
+    animation: none;
+  }
+}
+
+h1 {
+  margin: 8px 0 0;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.15;
+  /* No single word left alone on the last line. */
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.small {
+  font-size: 15px;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.outline {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--character-orange);
+  outline-offset: 2px;
+}
+
+.note {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  text-align: left;
+}
+
+.note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+footer a {
+  color: inherit;
+}
+
+.wordmark {
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;
+  margin-bottom: 8px;
+}
