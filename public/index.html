@@ -14,7 +14,7 @@
       content="A support network, not a social network. No likes, no streaks, no followers."
     />
     <meta property="og:image" content="https://getcheer.app/img/bambi-hooray.webp" />
-    <link rel="stylesheet" href="/landing.css?v=5" />
+    <link rel="stylesheet" href="/landing.css?v=8" />
   </head>
   <body>
     <nav class="nav" aria-label="Main">
@@ -196,23 +196,64 @@
             </ul>
           </div>
 
-          <!-- The Cheers tab: something new has arrived. -->
-          <div class="phone reveal" role="img" aria-label="The Cheer app, showing that Maya cheered you on and left you a note">
-            <div class="screen" aria-hidden="true">
-              <div class="screen-title">Cheers</div>
-              <div class="screen-sub">What your squad has sent you.</div>
-              <div class="arrival">
+          <!-- The Cheers tab: something new has arrived, and a card to open. -->
+          <div class="phone reveal" aria-label="Try it: the Cheers tab in the Cheer app">
+            <div class="screen" id="cheers-screen">
+              <div class="screen-title" aria-hidden="true">Cheers</div>
+              <div class="screen-sub" aria-hidden="true">What your squad has sent you.</div>
+              <div class="arrival" aria-hidden="true">
                 <img src="/img/bambi-hooray.webp" alt="" />
-                <b>Maya cheered you on</b>
+                <b>Mum cheered you on</b>
                 <span>Something new since you last looked.<br />No need to reply.</span>
               </div>
-              <div class="note-row">
+
+              <!-- Sealed, like in the app: the iridescent ticket, tap to open. -->
+              <button class="sealed" id="sealed" type="button" aria-label="A card from Mum, for Updated my CV. Tap to open.">
+                <span class="ticket calm-drift">
+                  <span class="ticket-colours"></span>
+                  <span class="ticket-pattern"></span>
+                  <span class="ticket-glint"></span>
+                  <span class="ticket-face">
+                    <img src="/img/archie-proud.webp" alt="" />
+                    <span class="ticket-label">From Mum</span>
+                    <span class="ticket-hint">Tap to open</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Once opened, it waits in the list to be read again. -->
+              <div class="note-row opened-row" id="opened-row" hidden>
+                <span class="pill-icon cards"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-cardholder" /></svg></span>
+                <p><span class="nowrap"><b>Mum</b> sent a card</span><br /><span class="nowrap">on Updated my CV</span></p>
+                <button class="again" id="open-again" type="button" aria-label="Open the card from Mum again">Open</button>
+              </div>
+
+              <div class="note-row" aria-hidden="true">
                 <span class="pill-icon notes"><svg class="icon"><use href="/img/icons.svg#i-chatcircle" /></svg></span>
                 <p><b>Maya</b> on Updated my CV<br />"So proud of you. Go get them!"</p>
               </div>
-              <div class="note-row">
-                <span class="pill-icon love"><svg class="icon"><use href="/img/icons.svg#i-heart" /></svg></span>
-                <p><b>Mum</b> sent you love<br />on Feeling discouraged</p>
+
+              <!-- The card, opened: a sheet slides up, as in the app. -->
+              <div class="sheet-shade" id="sheet-shade" hidden></div>
+              <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+                <span class="grabber" aria-hidden="true"></span>
+                <div class="sheet-title" id="sheet-title">A card for you</div>
+                <div class="sheet-sub">From Mum, for "Updated my CV".</div>
+                <div class="stage">
+                  <div class="ticket card-face calm-drift" aria-label="Card: Proud. Proud of you. From Mum, on Updated my CV.">
+                    <span class="ticket-colours"></span>
+                    <span class="ticket-pattern"></span>
+                    <span class="ticket-glint"></span>
+                    <span class="ticket-face">
+                      <img src="/img/archie-proud.webp" alt="" />
+                      <span class="card-line">Proud of you</span>
+                      <span class="card-from">from <b>Mum</b> · on <b>Updated my CV</b></span>
+                      <span class="card-day" id="card-day"></span>
+                    </span>
+                  </div>
+                  <div class="burst" id="burst" aria-hidden="true"></div>
+                </div>
+                <button class="button primary keep" id="keep" type="button">Keep it</button>
               </div>
             </div>
           </div>
@@ -277,6 +318,114 @@
       window.addEventListener("resize", queue);
       still.addEventListener("change", queue);
       place();
+
+      // A card in the Cheers phone, opened the way the app opens it: a sheet
+      // slides up with the card, and a cheer burst the first time only.
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        const sealed = $("sealed");
+        const row = $("opened-row");
+        const sheet = $("sheet");
+        const shade = $("sheet-shade");
+        const burst = $("burst");
+        let returnTo = sealed;
+        $("card-day").textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+
+        const celebrate = () => {
+          if (still.matches) return;
+          burst.innerHTML = "";
+          const ring = document.createElement("span");
+          ring.className = "ring-pulse";
+          burst.append(ring);
+          // The app's palette: cheer, gifts, pink, lilac, peach, win.
+          const colours = ["#ee5f00", "#d48b00", "#f4b8d9", "#c9b8f5", "#f5b489", "#9ed9b5"];
+          for (let i = 0; i < 14; i++) {
+            const spread = (i / 14) * Math.PI * 2;
+            const angle = -Math.PI / 2 + Math.sin(spread) * 1.6 + (i % 2 ? 0.15 : -0.15);
+            const distance = (46 + ((i * 37) % 40)) * 2.6;
+            const sparkle = i % 3 === 0;
+            const size = (sparkle ? 14 : 6 + (i % 4)) * 1.6;
+            const bit = sparkle
+              ? Object.assign(document.createElementNS("http://www.w3.org/2000/svg", "svg"), {})
+              : document.createElement("span");
+            if (sparkle) {
+              bit.innerHTML = '<use href="/img/icons.svg#f-sparkle" />';
+              bit.setAttribute("class", "bit");
+            } else {
+              bit.className = "bit dot";
+            }
+            bit.style.width = bit.style.height = size + "px";
+            bit.style.color = bit.style.background = colours[i % colours.length];
+            if (sparkle) bit.style.background = "none";
+            burst.append(bit);
+            const x = Math.cos(angle) * distance;
+            const y = Math.sin(angle) * distance;
+            bit.animate(
+              [
+                { transform: "translate(-50%, -50%) scale(0.5)", opacity: 0 },
+                { transform: `translate(calc(-50% + ${x * 0.3}px), calc(-50% + ${y * 0.3}px)) scale(0.7)`, opacity: 1, offset: 0.15 },
+                { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y + 47}px)) scale(1.2) rotate(120deg)`, opacity: 0 },
+              ],
+              { duration: 1250, delay: 200 + (i % 5) * 18, easing: "cubic-bezier(.22,.61,.36,1)", fill: "both" },
+            );
+          }
+        };
+
+        const open = (first, from) => {
+          returnTo = from;
+          shade.hidden = false;
+          sheet.hidden = false;
+          requestAnimationFrame(() => {
+            shade.classList.add("on");
+            sheet.classList.add("on");
+          });
+          $("keep").focus({ preventScroll: true });
+          if (first) {
+            celebrate();
+            if (navigator.vibrate) navigator.vibrate(12);
+          }
+        };
+
+        const close = () => {
+          shade.classList.remove("on");
+          sheet.classList.remove("on");
+          burst.innerHTML = "";
+          setTimeout(() => {
+            shade.hidden = true;
+            sheet.hidden = true;
+            // After the first opening, the card waits in the list.
+            if (!sealed.hidden) {
+              sealed.hidden = true;
+              row.hidden = false;
+              returnTo = $("open-again");
+            }
+            returnTo.focus({ preventScroll: true });
+          }, still.matches ? 0 : 320);
+        };
+
+        sealed.addEventListener("click", () => open(true, sealed));
+        $("open-again").addEventListener("click", () => open(false, $("open-again")));
+        $("keep").addEventListener("click", close);
+        shade.addEventListener("click", close);
+        sheet.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+
+        // Cards lean towards your finger or pointer, like the app's ticket.
+        document.querySelectorAll(".ticket").forEach((ticket) => {
+          ticket.addEventListener("pointermove", (e) => {
+            const r = ticket.getBoundingClientRect();
+            const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+            const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+            ticket.style.setProperty("--lean-y", nx * 12 + "deg");
+            ticket.style.setProperty("--lean-x", -ny * 12 + "deg");
+          });
+          ticket.addEventListener("pointerleave", () => {
+            ticket.style.setProperty("--lean-y", "0deg");
+            ticket.style.setProperty("--lean-x", "0deg");
+          });
+        });
+      })();
 
       // Sections ease in as they arrive.
       const seen = new IntersectionObserver(
