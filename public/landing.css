@@ -851,7 +851,11 @@ footer a {
   }
 
   .section {
-    padding: 80px 20px;
+    padding: 60px 20px;
+  }
+
+  .section-head {
+    margin-bottom: 40px;
   }
 
   .phone {
@@ -868,7 +872,7 @@ footer a {
 
   .closing {
     margin: 0 12px 12px;
-    padding: 80px 20px;
+    padding: 64px 20px;
     border-radius: 36px;
   }
 
