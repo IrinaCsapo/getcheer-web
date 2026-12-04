@@ -43,11 +43,7 @@
             <img src="/img/francesca-love.webp" alt="" />
             <img src="/img/archie-proud.webp" alt="" />
             <img src="/img/dolly-joyful.webp" alt="" />
-            <img src="/img/ethel-calm.webp" alt="" />
             <img src="/img/pamela-playful.webp" alt="" />
-            <img src="/img/hazel-grateful.webp" alt="" />
-            <img src="/img/darius-cool.webp" alt="" />
-            <img src="/img/agnes-cosy.webp" alt="" />
           </div>
           <div class="hero-copy">
             <h1 id="hero-title">Your effort, <span class="glow">warmly</span> cheered.</h1>
@@ -137,7 +133,6 @@
             <p>Two or three people you trust cheer your wins and steps, and send love on the hard days.</p>
           </article>
           <article class="step-card reveal">
-            <img src="/img/hazel-grateful.webp" alt="" />
             <h3>Feel the lift</h3>
             <p>Notes, little cards and the odd gift arrive when you need them. No need to reply.</p>
           </article>
@@ -206,6 +201,7 @@
 
     <footer>
       <span>Cheer</span>
+      <a href="/privacy/">Privacy</a>
       <a href="mailto:hello@getcheer.app">hello@getcheer.app</a>
     </footer>
 
@@ -230,7 +226,11 @@
         const turn = still.matches ? 0 : window.scrollY * 0.0022;
         faces.forEach((face, i) => {
           const a = (i / faces.length) * Math.PI * 2 - Math.PI / 2 + turn;
-          face.style.transform = `translate(${Math.cos(a) * rx}px, ${Math.sin(a) * ry + drop}px)`;
+          // On a phone, a squarer oval sends the diagonal ones to the corners.
+          const k = w > 600 ? 1 : 0.5;
+          const x = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** k;
+          const y = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** k;
+          face.style.transform = `translate(${x * rx}px, ${y * ry + drop}px)`;
         });
       };
       const queue = () => {

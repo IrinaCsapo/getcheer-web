@@ -235,7 +235,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  --char: clamp(72px, 11vh, 132px);
+  --char: clamp(100px, 17vh, 180px);
 }
 
 .ring img {
@@ -834,7 +834,7 @@ footer a {
   }
 
   .ring {
-    --char: 64px;
+    --char: 84px;
   }
 
   .hero p {
@@ -867,4 +867,70 @@ footer a {
     width: 68px;
     height: 68px;
   }
+}
+
+/* ---------- Plain pages (privacy) ---------- */
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 140px 24px 80px;
+}
+
+.page h1 {
+  font-size: clamp(40px, 6vw, 60px);
+  margin-bottom: 16px;
+}
+
+.page .lede {
+  font-size: 20px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.page .updated {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin-bottom: 40px;
+}
+
+.page h2 {
+  font-size: 30px;
+  margin: 48px 0 12px;
+}
+
+.page p,
+.page li {
+  color: var(--ink-muted);
+}
+
+.page p + p {
+  margin-top: 12px;
+}
+
+.page ul {
+  margin: 12px 0 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page b {
+  color: var(--ink);
+}
+
+.page a {
+  color: var(--ink);
+}
+
+.summary {
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.summary ul {
+  margin: 0;
 }
