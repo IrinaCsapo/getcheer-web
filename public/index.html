@@ -331,15 +331,17 @@
           const k = phone ? 0.5 : 1;
           const x = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** k;
           const y = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** k;
-          face.style.transform = `translate(${x * rx}px, ${y * ry + drop}px)`;
-          // On a phone, they fade softly as they pass behind the words.
-          let fade = 1;
+          // On a phone, they shrink a little and tuck into the edge as they
+          // pass the words, then grow back. Always whole, never see-through.
+          let scale = 1;
+          let px = x * rx;
           if (phone) {
             const cy = h / 2 + y * ry + drop;
             const gap = Math.max(copy.offsetTop - cy, cy - (copy.offsetTop + copy.offsetHeight), 0);
-            fade = Math.min(1, 0.2 + gap / (size * 0.6));
+            scale = Math.min(1, 0.55 + (0.45 * gap) / (size * 0.6));
+            px = x * (w / 2 - (size * scale) / 2 - 4);
           }
-          face.style.opacity = phone ? fade.toFixed(2) : "";
+          face.style.transform = `translate(${px}px, ${y * ry + drop}px) scale(${scale.toFixed(3)})`;
         });
         // The sparkles travel round the same middle, from where they sit,
         // with a little twirl. Their own float carries on on top.
