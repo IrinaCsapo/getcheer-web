@@ -253,7 +253,7 @@ button:focus-visible {
 
 .hero-copy {
   position: relative;
-  max-width: 560px;
+  max-width: 760px;
   padding: 0 24px;
   text-align: center;
   display: flex;
@@ -263,8 +263,14 @@ button:focus-visible {
 }
 
 .hero h1 {
-  font-size: clamp(44px, 6vw, 74px);
+  font-size: clamp(38px, 6vw, 74px);
   line-height: 1.02;
+}
+
+/* Always two lines: "Your effort," then "warmly cheered." */
+.hero h1 .line {
+  display: block;
+  white-space: nowrap;
 }
 
 .glow {
@@ -837,6 +843,11 @@ footer a {
     --char: 84px;
   }
 
+  /* Shrinks on the smallest phones so "warmly cheered." stays on one line. */
+  .hero h1 {
+    font-size: min(38px, 9.6vw);
+  }
+
   .hero p {
     font-size: 18px;
   }
@@ -933,4 +944,21 @@ footer a {
 
 .summary ul {
   margin: 0;
+}
+
+/* The menu button stays on one line, and slims down on the smallest phones. */
+.nav .button {
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .nav {
+    padding-left: 16px;
+  }
+
+  .nav .button {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
 }
