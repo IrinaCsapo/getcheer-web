@@ -11,57 +11,39 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F9F7FD" />
-    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/styles.css?v=5" />
   </head>
   <body>
     <main>
       <a class="wordmark" href="/">Cheer</a>
       <img class="character" src="/img/dolly-joyful.webp" alt="" width="180" height="180" />
-      <h1>You're invited to a Cheer squad</h1>
-      <p>Someone would love you to cheer them on. Cheer is a tiny, private squad that cheers on the small stuff.</p>
+      <h1 id="title">You're invited to a Cheer squad</h1>
+      <p id="lead">Someone would love you to cheer them on. Cheer is a tiny, private squad that cheers on the small stuff.</p>
 
-      <div class="actions">
-        <a class="button primary" id="open" href="cheer://">Open in Cheer</a>
-        <button class="button outline" id="copy" type="button">Copy invite link</button>
+      <div class="actions" id="actions">
+        <a class="button primary get" data-for="ios" href="https://testflight.apple.com/join/KvPcu93k">Get Cheer for iPhone</a>
+        <a
+          class="button primary get"
+          data-for="android"
+          href="https://expo.dev/accounts/irinacsapo/projects/cheer/builds/9c0212bd-5d1a-4431-a073-143323b45d77"
+          >Get Cheer for Android</a
+        >
       </div>
 
-      <div class="note small">
-        <p>
-          <strong>New to Cheer?</strong> It's in early testing, so it installs a little differently. It's free and
-          takes a minute. Get it first, then come back here and tap Open in Cheer.
+      <div class="note small" id="steps">
+        <p data-for="ios">
+          Cheer is in early testing, so it comes through <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>,
+          Apple's free app for trying new apps. Get TestFlight first, then tap Get Cheer, Accept and Install. Open Cheer
+          and tap <strong>Been invited?</strong> to join.
         </p>
-
-        <div class="platform" data-for="ios">
-          <p class="platform-name">On iPhone</p>
-          <ol>
-            <li>
-              Get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>, Apple's free app for
-              trying new apps.
-            </li>
-            <li>Join the Cheer test with the button below, then tap Accept and Install.</li>
-          </ol>
-          <a class="button outline" href="https://testflight.apple.com/join/KvPcu93k">Get Cheer for iPhone</a>
-        </div>
-
-        <div class="platform" data-for="android">
-          <p class="platform-name">On Android</p>
-          <ol>
-            <li>Tap the button below, then Install.</li>
-            <li>
-              If your phone says it's from an unknown source, tap Settings, turn on "Allow from this source", then go
-              back and tap Install.
-            </li>
-          </ol>
-          <a class="button outline" href="https://expo.dev/accounts/irinacsapo/projects/cheer/builds/9c0212bd-5d1a-4431-a073-143323b45d77"
-            >Get Cheer for Android</a
-          >
-        </div>
-
-        <p>
-          Open in Cheer didn't work? Copy the invite link above, open Cheer, tap "Paste an invite link" on the Cheer on
-          tab and paste it.
+        <p data-for="android">
+          Cheer is in early testing, so it installs from here rather than the Play Store. Tap Get Cheer, then Install. If
+          your phone says it's from an unknown source, tap Settings, turn on "Allow from this source", then go back and
+          tap Install. Open Cheer and your invite will be waiting.
         </p>
       </div>
+
+      <p class="small" id="have"><a id="open" href="cheer://">Already have Cheer? Open your invite</a></p>
 
       <footer>
         <p class="small">Questions? <a href="mailto:hello@getcheer.app">hello@getcheer.app</a></p>
@@ -69,40 +51,79 @@
     </main>
 
     <script>
-      // The invite's secret part, from /invite/<token>. Never sent anywhere
-      // from this page: it only goes into the app link and the copy button.
+      // The invite's secret part, from /invite/<token>. It only goes to Cheer's
+      // own database, to show who invited you, and onto your clipboard when you
+      // tap Get Cheer, so Cheer can find your invite once it's installed.
       const token = location.pathname.split("/")[2] || "";
       const valid = /^[0-9a-f]{32}$/.test(token);
-      const open = document.getElementById("open");
-      const copy = document.getElementById("copy");
+      const link = "https://getcheer.app/invite/" + token;
+      const title = document.getElementById("title");
+      const lead = document.getElementById("lead");
 
-      if (valid) {
-        open.href = "cheer://invite/" + token;
-      } else {
-        document.querySelector("h1").textContent = "This invite link isn't complete";
-        document.querySelector("main > p").textContent =
-          "Check you've copied the whole link, or ask the person who sent it for a fresh one.";
-        open.remove();
-        copy.remove();
-      }
+      const hideButtons = () => ["actions", "steps", "have"].forEach((id) => document.getElementById(id).remove());
 
       // Show the steps for this phone. On a computer, or if we can't tell, show both.
       const agent = navigator.userAgent;
       const phone = /iPhone|iPad|iPod/.test(agent) ? "ios" : /Android/.test(agent) ? "android" : null;
       if (phone) {
-        document.querySelectorAll(".platform").forEach((el) => {
+        document.querySelectorAll("[data-for]").forEach((el) => {
           if (el.dataset.for !== phone) el.remove();
         });
       }
 
-      copy.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText("https://getcheer.app/invite/" + token);
-          copy.textContent = "Copied";
-        } catch {
-          copy.textContent = "Couldn't copy. Press and hold the address bar instead.";
-        }
-      });
+      if (!valid) {
+        title.textContent = "This invite link isn't complete";
+        lead.textContent = "Check you've copied the whole link, or ask the person who sent it for a fresh one.";
+        hideButtons();
+      } else {
+        document.getElementById("open").href = "cheer://invite/" + token;
+
+        // Get Cheer: put the invite on the clipboard first, then go and install.
+        document.querySelectorAll(".get").forEach((button) => {
+          button.addEventListener("click", async (event) => {
+            event.preventDefault();
+            try {
+              await navigator.clipboard.writeText(link);
+            } catch {
+              // Not copied: Cheer will ask for the link instead.
+            }
+            location.href = button.href;
+          });
+        });
+
+        // Who's inviting you, and to what.
+        fetch("https://staiqyrrxekplauzqgrb.supabase.co/rest/v1/rpc/invite_preview", {
+          method: "POST",
+          headers: {
+            apikey: "sb_publishable_GNd7iG4aEnieOP1JaemLHw_rxJwC2YI",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ token }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((preview) => {
+            if (!preview) return;
+            const name = (preview.owner_name || "").trim();
+            const journey = (preview.journey_name || "").trim();
+            if (preview.status === "open") {
+              if (name) title.textContent = name + " would love your cheers";
+              lead.textContent =
+                (name ? name : "A friend") +
+                " invited you to cheer on " +
+                (journey ? "their " + journey + " journey" : "their journey") +
+                ". Cheer is a tiny, private squad that cheers on the small stuff.";
+            } else if (preview.status === "used" || preview.status === "expired") {
+              title.textContent = preview.status === "used" ? "This invite has been used" : "This invite has run out";
+              lead.textContent =
+                "Invites work once, for 7 days. Ask " + (name || "the person who sent it") + " for a fresh link.";
+              hideButtons();
+            }
+            // "gone": not saved online yet (the inviter hasn't signed in), so keep the general invite.
+          })
+          .catch(() => {
+            // Offline or blocked: the general invite still works.
+          });
+      }
     </script>
   </body>
 </html>
