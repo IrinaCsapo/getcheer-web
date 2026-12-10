@@ -167,6 +167,29 @@ p {
   font-weight: 600;
 }
 
+.note > * + * {
+  margin-top: 16px;
+}
+
+.platform-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.platform ol {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+  color: var(--ink-muted);
+}
+
+.platform li + li {
+  margin-top: 6px;
+}
+
+.platform a:not(.button) {
+  color: var(--ink);
+}
+
 footer {
   margin-top: 40px;
   font-size: 14px;

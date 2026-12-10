@@ -11,7 +11,7 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F9F7FD" />
-    <link rel="stylesheet" href="/styles.css?v=3" />
+    <link rel="stylesheet" href="/styles.css?v=4" />
   </head>
   <body>
     <main>
@@ -27,8 +27,39 @@
 
       <div class="note small">
         <p>
-          <strong>Don't have Cheer yet?</strong> It's in early testing on iPhone. Ask the person who invited you to
-          add you as a tester. Once it's installed, open Cheer, tap "Paste an invite link" and paste this link.
+          <strong>New to Cheer?</strong> It's in early testing, so it installs a little differently. It's free and
+          takes a minute. Get it first, then come back here and tap Open in Cheer.
+        </p>
+
+        <div class="platform" data-for="ios">
+          <p class="platform-name">On iPhone</p>
+          <ol>
+            <li>
+              Get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>, Apple's free app for
+              trying new apps.
+            </li>
+            <li>Join the Cheer test with the button below, then tap Accept and Install.</li>
+          </ol>
+          <a class="button outline" href="https://testflight.apple.com/join/KvPcu93k">Get Cheer for iPhone</a>
+        </div>
+
+        <div class="platform" data-for="android">
+          <p class="platform-name">On Android</p>
+          <ol>
+            <li>Tap the button below, then Install.</li>
+            <li>
+              If your phone says it's from an unknown source, tap Settings, turn on "Allow from this source", then go
+              back and tap Install.
+            </li>
+          </ol>
+          <a class="button outline" href="https://expo.dev/accounts/irinacsapo/projects/cheer/builds/9c0212bd-5d1a-4431-a073-143323b45d77"
+            >Get Cheer for Android</a
+          >
+        </div>
+
+        <p>
+          Open in Cheer didn't work? Copy the invite link above, open Cheer, tap "Paste an invite link" on the Cheer on
+          tab and paste it.
         </p>
       </div>
 
@@ -53,6 +84,15 @@
           "Check you've copied the whole link, or ask the person who sent it for a fresh one.";
         open.remove();
         copy.remove();
+      }
+
+      // Show the steps for this phone. On a computer, or if we can't tell, show both.
+      const agent = navigator.userAgent;
+      const phone = /iPhone|iPad|iPod/.test(agent) ? "ios" : /Android/.test(agent) ? "android" : null;
+      if (phone) {
+        document.querySelectorAll(".platform").forEach((el) => {
+          if (el.dataset.for !== phone) el.remove();
+        });
       }
 
       copy.addEventListener("click", async () => {
