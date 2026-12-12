@@ -18,7 +18,7 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F9F7FD" />
-    <link rel="stylesheet" href="/landing.css?v=13" />
+    <link rel="stylesheet" href="/landing.css?v=15" />
     <!-- Anonymous visit counting (Umami): no cookies, respects Do Not Track. Never on invite pages. -->
     <script
       defer
@@ -32,8 +32,7 @@
   <body>
     <nav class="nav" aria-label="Main">
       <a class="wordmark" href="/">
-        <img class="logo" src="/img/app-icon.png" alt="" width="36" height="36" />
-        Cheer
+        <img class="logo" src="/img/cheer-logo.svg" alt="Cheer" width="122" height="32" />
       </a>
       <div class="nav-links">
         <a href="#familiar">Why Cheer</a>
@@ -290,6 +289,11 @@
           <button class="button primary large" type="submit">Keep me posted</button>
         </form>
         <p class="early-message small" id="early-message" role="status" aria-live="polite"></p>
+        <div class="early-thanks" id="early-thanks" hidden>
+          <img src="/img/bambi-hooray.webp" alt="" width="96" height="96" />
+          <h3 tabindex="-1">You're on the list!</h3>
+          <p>Thank you for cheering us on. We'll be in touch the moment Cheer is ready to download.</p>
+        </div>
         <p class="early-note small">Just one email when Cheer is ready, nothing else. <a href="/privacy/">Privacy</a></p>
       </section>
     </main>
@@ -530,7 +534,11 @@
             });
             if (!response.ok || (await response.json()) !== true) throw new Error();
             form.remove();
-            say("You're on the list. Thank you for cheering us on! We'll be in touch the moment Cheer is ready.");
+            say("");
+            const thanks = document.getElementById("early-thanks");
+            thanks.hidden = false;
+            // Screen readers hear the thank-you, and keyboard focus lands on it.
+            thanks.querySelector("h3").focus();
           } catch {
             button.disabled = false;
             say("Something went wrong saving that. Try again, or email hello@getcheer.app and we'll add you.", true);
