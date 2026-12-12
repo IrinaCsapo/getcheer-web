@@ -208,3 +208,35 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+
+/* Invite page: your email, so the invite waits for you in the app. */
+.field-label {
+  font-weight: 600;
+  text-align: left;
+}
+
+.field {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.field:focus-visible {
+  outline: 3px solid var(--character-orange);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: -4px 0 4px;
+  text-align: left;
+}
+
+.hint.problem {
+  color: #b3261e;
+}

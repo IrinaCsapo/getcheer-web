@@ -11,7 +11,7 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F9F7FD" />
-    <link rel="stylesheet" href="/styles.css?v=5" />
+    <link rel="stylesheet" href="/styles.css?v=6" />
   </head>
   <body>
     <main>
@@ -21,6 +21,9 @@
       <p id="lead">Someone would love you to cheer them on. Cheer is a tiny, private squad that cheers on the small stuff.</p>
 
       <div class="actions" id="actions">
+        <label class="field-label" for="email">Your email</label>
+        <input class="field" id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
+        <p class="small hint" id="hint">Use the email you'll sign in to Cheer with, and your invite will be waiting for you.</p>
         <a class="button primary get" data-for="ios" href="https://testflight.apple.com/join/KvPcu93k">Get Cheer for iPhone</a>
         <a
           class="button primary get"
@@ -33,13 +36,13 @@
       <div class="note small" id="steps">
         <p data-for="ios">
           Cheer is in early testing, so it comes through <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>,
-          Apple's free app for trying new apps. Get TestFlight first, then tap Get Cheer, Accept and Install. Open Cheer
-          and tap <strong>Been invited?</strong> to join.
+          Apple's free app for trying new apps. Get TestFlight first, then tap Get Cheer, Accept and Install. Open Cheer,
+          tap <strong>Been invited?</strong> and sign in with the same email. Your invite will be waiting.
         </p>
         <p data-for="android">
           Cheer is in early testing, so it installs from here rather than the Play Store. Tap Get Cheer, then Install. If
           your phone says it's from an unknown source, tap Settings, turn on "Allow from this source", then go back and
-          tap Install. Open Cheer and your invite will be waiting.
+          tap Install. Open Cheer and sign in with the same email. Your invite will be waiting.
         </p>
       </div>
 
@@ -52,11 +55,12 @@
 
     <script>
       // The invite's secret part, from /invite/<token>. It only goes to Cheer's
-      // own database, to show who invited you, and onto your clipboard when you
-      // tap Get Cheer, so Cheer can find your invite once it's installed.
+      // own database: to show who invited you, and with the email you type, so
+      // your invite is waiting when you sign in to the app with that email.
       const token = location.pathname.split("/")[2] || "";
       const valid = /^[0-9a-f]{32}$/.test(token);
-      const link = "https://getcheer.app/invite/" + token;
+      const rpc = (name) => "https://staiqyrrxekplauzqgrb.supabase.co/rest/v1/rpc/" + name;
+      const headers = { apikey: "sb_publishable_GNd7iG4aEnieOP1JaemLHw_rxJwC2YI", "Content-Type": "application/json" };
       const title = document.getElementById("title");
       const lead = document.getElementById("lead");
 
@@ -78,26 +82,47 @@
       } else {
         document.getElementById("open").href = "cheer://invite/" + token;
 
-        // Get Cheer: put the invite on the clipboard first, then go and install.
+        const email = document.getElementById("email");
+        const hint = document.getElementById("hint");
+        const hintText = hint.textContent;
+        email.addEventListener("input", () => {
+          hint.textContent = hintText;
+          hint.classList.remove("problem");
+        });
+
+        // Get Cheer: save your email with this invite first, then go and install.
         document.querySelectorAll(".get").forEach((button) => {
           button.addEventListener("click", async (event) => {
             event.preventDefault();
+            const value = email.value.trim();
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+              hint.textContent = "Add your email first, so your invite can wait for you in the app.";
+              hint.classList.add("problem");
+              email.focus();
+              return;
+            }
+            button.setAttribute("aria-busy", "true");
             try {
-              await navigator.clipboard.writeText(link);
+              // Never wait more than a few seconds: the store matters more.
+              await Promise.race([
+                fetch(rpc("save_invite_email"), {
+                  method: "POST",
+                  headers,
+                  body: JSON.stringify({ token, email: value }),
+                }),
+                new Promise((resolve) => setTimeout(resolve, 4000)),
+              ]);
             } catch {
-              // Not copied: Cheer will ask for the link instead.
+              // Not saved: opening this link again after installing still works.
             }
             location.href = button.href;
           });
         });
 
         // Who's inviting you, and to what.
-        fetch("https://staiqyrrxekplauzqgrb.supabase.co/rest/v1/rpc/invite_preview", {
+        fetch(rpc("invite_preview"), {
           method: "POST",
-          headers: {
-            apikey: "sb_publishable_GNd7iG4aEnieOP1JaemLHw_rxJwC2YI",
-            "Content-Type": "application/json",
-          },
+          headers,
           body: JSON.stringify({ token }),
         })
           .then((r) => (r.ok ? r.json() : null))

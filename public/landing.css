@@ -729,9 +729,92 @@ button:focus-visible {
 }
 
 .closing h2 {
-  font-size: clamp(40px, 6vw, 72px);
-  max-width: 760px;
+  font-size: clamp(36px, 5.4vw, 68px);
+  max-width: 960px;
   margin: 0 auto 20px;
+}
+
+/* Two rows on wider screens: "A corner of positivity," then "coming soon". */
+@media (min-width: 700px) {
+  .closing h2 .line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+.early-form {
+  display: flex;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.early-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.early-form input:focus-visible {
+  outline: 3px solid var(--character-orange);
+  outline-offset: 2px;
+}
+
+.early-form .button {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.early-form .button:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  .early-form {
+    flex-direction: column;
+  }
+  .early-form .button {
+    width: 100%;
+  }
+}
+
+.closing .early-message {
+  margin: 16px auto 0;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.closing .early-message:empty {
+  display: none;
+}
+
+.closing .early-message.problem {
+  color: var(--destructive, #b3261e);
+}
+
+.closing .early-note {
+  margin: 16px auto 0;
+  font-size: 15px;
+}
+
+.closing .early-note a {
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .closing p {
