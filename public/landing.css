@@ -147,6 +147,14 @@ button:focus-visible {
   color: var(--cheer);
 }
 
+/* The app icon, as on a phone's home screen. */
+.wordmark .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(29, 27, 32, 0.12);
+}
+
 .nav-links {
   display: flex;
   gap: 28px;
