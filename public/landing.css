@@ -812,10 +812,10 @@ button:focus-visible {
   max-width: 820px;
 }
 
+/* Each sentence starts a new line; a long one still wraps on narrower windows. */
 @media (min-width: 900px) {
   .closing .early-lead .line {
     display: block;
-    white-space: nowrap;
   }
 }
 

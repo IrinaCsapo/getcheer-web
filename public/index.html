@@ -18,7 +18,7 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F9F7FD" />
-    <link rel="stylesheet" href="/landing.css?v=17" />
+    <link rel="stylesheet" href="/landing.css?v=18" />
     <!-- Anonymous visit counting (Umami): no cookies, respects Do Not Track. Never on invite pages. -->
     <script
       defer
@@ -294,7 +294,7 @@
           <h3 tabindex="-1">You're on the list!</h3>
           <p>Thank you for cheering us on. We'll be in touch the moment Cheer is ready to download.</p>
         </div>
-        <p class="early-note small">Just one email when Cheer is ready, nothing else. <a href="/privacy/">Privacy</a></p>
+        <p class="early-note small">A thank-you now, and one email when Cheer is ready. Nothing else. <a href="/privacy/">Privacy</a></p>
       </section>
     </main>
 
@@ -527,12 +527,13 @@
           button.disabled = true;
           say("Saving your spot…");
           try {
-            const response = await fetch("https://staiqyrrxekplauzqgrb.supabase.co/rest/v1/rpc/join_waitlist", {
+            // Cheer's own sign-up function: saves the email and sends a thank-you.
+            const response = await fetch("https://staiqyrrxekplauzqgrb.supabase.co/functions/v1/join-waitlist", {
               method: "POST",
-              headers: { apikey: "sb_publishable_GNd7iG4aEnieOP1JaemLHw_rxJwC2YI", "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ email }),
             });
-            if (!response.ok || (await response.json()) !== true) throw new Error();
+            if (!response.ok || (await response.json()).ok !== true) throw new Error();
             form.remove();
             say("");
             const thanks = document.getElementById("early-thanks");
