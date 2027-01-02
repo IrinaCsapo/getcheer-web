@@ -1863,3 +1863,163 @@ a {
   margin-top: 24px;
   color: var(--card);
 }
+
+/* ---------- What Cheer is for ---------- */
+
+.for-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.for-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.for-card img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.for-card h3 {
+  font-size: 24px;
+}
+
+.for-card p {
+  margin: 8px 0 14px;
+  color: var(--ink-muted);
+}
+
+.for-card .for-link {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.for-card a {
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .for-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* On phones the character sits beside the words, so six cards stay short. */
+@media (max-width: 600px) {
+  .for-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .for-card {
+    flex-direction: row;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .for-card img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* The headline sits on two lines where there's room. */
+@media (min-width: 700px) {
+  #for .section-head {
+    max-width: 900px;
+  }
+
+  #for h2 .line {
+    display: block;
+  }
+}
+
+/* ---------- Guides: the page that lists them ---------- */
+
+.page .guide-list {
+  list-style: none;
+  margin-top: 40px;
+  padding: 0;
+  gap: 16px;
+}
+
+/* The whole card is the link. */
+.guide-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.guide-list img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.page .guide-list h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.guide-list a {
+  text-decoration: none;
+}
+
+.guide-list a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.guide-list a:focus-visible {
+  outline: none;
+}
+
+.guide-list a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.guide-list li:hover a {
+  text-decoration: underline;
+}
+
+.page .guide-more {
+  margin-top: 32px;
+}
+
+.page .guide-back {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .guide-list li {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .guide-list img {
+    width: 64px;
+    height: 64px;
+  }
+}
