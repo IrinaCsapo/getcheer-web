@@ -1,0 +1,6 @@
+# Everything here is open to search engines. Invite pages ask not to be
+# listed in the page itself, which only works if they aren't blocked here.
+User-agent: *
+Allow: /
+
+Sitemap: https://getcheer.app/sitemap.xml

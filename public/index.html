@@ -3,17 +3,50 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Cheer: a tiny squad that cheers on your effort</title>
-    <meta
-      name="description"
-      content="Cheer is a support network, not a social network. A tiny, private squad cheers on your small steps, your wins and your hard days."
-    />
-    <meta property="og:title" content="Cheer: a tiny squad that cheers on your effort" />
+    <title>Cheer App: a private support network of friends</title>
+    <meta name="description" content="Cheer is a support network app for you and a few close friends. They cheer your small steps and wins, and send love on hard days. Get early access." />
+    <link rel="canonical" href="https://getcheer.app/" />
+    <!-- How the link looks when someone shares it. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cheer App" />
+    <meta property="og:url" content="https://getcheer.app/" />
+    <meta property="og:title" content="Cheer App: a private support network of friends" />
     <meta
       property="og:description"
       content="A support network, not a social network. No likes, no streaks, no followers."
     />
-    <meta property="og:image" content="https://getcheer.app/img/bambi-hooray.webp" />
+    <meta property="og:image" content="https://getcheer.app/img/share-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Your effort, warmly cheered. Three fluffy Cheer characters celebrating." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Tells search engines what Cheer is. Add the app itself here once it's in the stores. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://getcheer.app/#organisation",
+            "name": "Cheer App",
+            "alternateName": "Cheer",
+            "url": "https://getcheer.app/",
+            "logo": "https://getcheer.app/apple-touch-icon.png",
+            "email": "hello@getcheer.app"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://getcheer.app/#website",
+            "name": "Cheer App",
+            "alternateName": "Cheer",
+            "url": "https://getcheer.app/",
+            "description": "Cheer is a support network app for you and a few close friends. They cheer your small steps and wins, and send love on hard days. Get early access.",
+            "inLanguage": "en-GB",
+            "publisher": { "@id": "https://getcheer.app/#organisation" }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

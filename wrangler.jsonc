@@ -9,9 +9,13 @@
     { "pattern": "getcheer.app", "custom_domain": true },
     { "pattern": "www.getcheer.app", "custom_domain": true }
   ],
+  // The preview calls itself localhost, so the redirect to https://getcheer.app stays out of the way.
+  "dev": { "host": "localhost" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/invite/*", "/stats/*"]
+    "not_found_handling": "404-page",
+    // Pages go through the Worker; pictures and fonts are served directly.
+    "run_worker_first": ["/*", "!/img/*", "!/fonts/*"]
   }
 }

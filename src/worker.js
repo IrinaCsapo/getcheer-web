@@ -3,10 +3,20 @@
  * (/invite/<token>) all show the same invite page, and are kept out of
  * search engines, other sites' logs and visit counting, because each link
  * is a secret. /stats/ passes visit counting through to our own Umami.
+ * Every page lives at one address, https://getcheer.app, so www and http
+ * are sent there.
  */
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Only on the real domain, so the local preview still works. Visit
+    // counting is left alone, as a redirect would lose what it sends.
+    const ours = url.hostname === "getcheer.app" || url.hostname === "www.getcheer.app";
+    const wrongAddress = url.hostname !== "getcheer.app" || url.protocol !== "https:";
+    if (ours && wrongAddress && !url.pathname.startsWith("/stats/")) {
+      return Response.redirect(`https://getcheer.app${url.pathname}${url.search}`, 301);
+    }
 
     if (url.pathname.startsWith("/invite/")) {
       const page = await env.ASSETS.fetch(new URL("/invite/", url));
